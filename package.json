@@ -1,0 +1,17 @@
+{
+  "name": "frameguard-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Evidence-aware frame timing and benchmark comparison for browser 3D projects",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo/server.js",
+    "check:regression": "node scripts/check-regression.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

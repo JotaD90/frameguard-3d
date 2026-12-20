@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+frameguard-report.*
+
+.qa/
+playwright-report/
+test-results/
