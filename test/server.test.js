@@ -13,7 +13,8 @@ test('loopback demo serves its allowlisted assets and nothing else',async t=>{
   assert.equal(redirect.status,302);assert.equal(redirect.headers.get('location'),'/demo/');
   for(const path of ['/demo/','/demo/app.js','/demo/espresso.js','/demo/style.css','/src/index.js']){
     const r=await fetch(base+path); assert.equal(r.status,200,path);
-    assert.equal(r.headers.get('x-content-type-options'),'nosniff');await r.text();
+    assert.equal(r.headers.get('x-content-type-options'),'nosniff');const body=await r.text();
+    if(path==='/demo/') assert.match(body,/<button id="start" disabled>/);
   }
   assert.equal(await (await fetch(base+'/demo/',{method:'HEAD'})).text(),'');
   assert.equal((await fetch(base+'/demo/',{method:'POST'})).status,405);
